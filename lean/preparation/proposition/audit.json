@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Two qubits with a three-dimensional input form the separate symmetric-subspace example. Two qutrits and dimension two are outside this selection.",
+      "clause": "finite-cases",
+      "conclusion": "Every one of the six instances must have an exact witness. A finite numerical observation motivates each individual instance.",
+      "definitions": "The local level count and factor count specify the ambient system. The two small dimensions are three and six.",
+      "dependencies": "This clause depends on the case list in Figure Three and the following text. The closed score and isometry are the remaining obligations.",
+      "hypotheses": "The antecedent admits only three qubits, four qubits or two ququarts. The source discussion fixes the output operator structure.",
+      "nonvacuity": "The antecedent holds at three parameter pairs with output dimensions eight, sixteen and sixteen. Both input dimensions fit each ambient space.",
+      "quantifiers": "The implication ranges over just three pairs of natural numbers, and the two conjuncts each obtain their own existential witness.",
+      "scope_and_credit": "The six paper authors supply the numerical scope and request theory in the conclusion. This is the bounded exact-existence subquestion of that request.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smaller positive dimensions fit all outputs. The identity condition excludes a zero map and keeps the full input dimension.",
+      "clause": "complex-isometry",
+      "conclusion": "The image has the stated dimension and sends input unit vectors to ambient unit vectors so that both entropy evaluations apply.",
+      "definitions": "The columns are indexed by the small complex basis. The rows are indexed by tuples of local ambient basis elements.",
+      "dependencies": "The finite complex matrix operations in Mathlib express the standard inner products. No stabilizer-code premise is attached to the witness.",
+      "hypotheses": "The matrix adjoint multiplied by the original matrix is the small identity. This is precisely the complex-linear isometry condition.",
+      "nonvacuity": "Orthonormal coordinate columns are available in each rectangular size. Whether a witness also satisfies zero gap remains the problem.",
+      "quantifiers": "A fresh witness matrix is existentially quantified separately inside every selected ambient and input instance.",
+      "scope_and_credit": "The encoding comes from the original paper’s embedding framework. Each separate witness is permitted by the six reported instances.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Even local dimensions allow representative phase changes. Equation Two dot Eight and phase cancellation leave these normalized scores unchanged.",
+      "clause": "tensor-weyl-operators",
+      "conclusion": "The product over local factors represents the tensor-product ambient Weyl system. The input system remains the single qudit of the given dimension.",
+      "definitions": "Each factor shifts the column residue by the local shift label and multiplies by the root raised to the clock label times the column residue.",
+      "dependencies": "The definitions use the shift, clock, local displacement and tensor extension of Section Two. The intrinsic system enters through its known moment.",
+      "hypotheses": "The residue representatives are canonical and the omitted displacement phases have modulus one. They cancel against conjugates in the score.",
+      "nonvacuity": "The finite operator family includes one entry per pair of label tuples, including the all-zero pair representing the identity.",
+      "quantifiers": "The two ambient label functions range independently over one local residue per factor, and each matrix entry ranges over two basis tuples.",
+      "scope_and_credit": "This structure is due to the original paper’s choice of a multisystem Weyl basis. The single cyclic system of the companion problem has different labels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The gap is an exact statement about the average. It allows unequal entropies state by state and includes no sign or tolerance condition.",
+      "clause": "linear-entropy-gap",
+      "conclusion": "The gap is extrinsic entropy minus intrinsic entropy. In complement scores this is intrinsic minus extrinsic, so zero is equality of the two scores.",
+      "definitions": "The paper’s alpha-two linear entropy is one minus the normalized sum of fourth absolute powers of displacement expectations.",
+      "dependencies": "Equations Two dot Twenty-five and Three dot One through Seven connect the entropy definition and fourth-moment scores.",
+      "hypotheses": "The same input pure state supplies both the intrinsic term and its encoded output for the extrinsic term. The isometry preserves unit norm.",
+      "nonvacuity": "The normalized Haar law exists for the nonzero input dimensions. Ambient label normalization is by the positive actual Hilbert-space dimension.",
+      "quantifiers": "The expectation concerns all input pure states with normalized Haar distribution for a chosen isometry and fixed operator structures.",
+      "scope_and_credit": "The authors define this average in Section Three. Zero of this particular gap is the question supported by the three numerical settings.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There are twenty-four permutations at both dimensions and the symmetric-space dimension is positive in each of the six cases.",
+      "clause": "haar-fourth-moment",
+      "conclusion": "Each trace for one permutation expands into the product of entries over the four slots. Replacing every permutation by its inverse preserves the sum.",
+      "definitions": "The normalized fourth Haar moment is the projection onto the symmetric four-tensor space divided by its dimension.",
+      "dependencies": "Section Three equations Eight and Nine identify the symmetric projector and its trace normalization. The local Lean definition expands their finite sums.",
+      "hypotheses": "The input is a Haar-distributed pure state in the complex s-dimensional space. The normalization uses its symmetric fourth power.",
+      "nonvacuity": "The binomial coefficients are fifteen and one hundred twenty-six for the two input dimensions, so the moment denominators are nonzero.",
+      "quantifiers": "The sums range over all permutations of four factors and all four-tuples of small-space basis indices, with no restricted cycle types.",
+      "scope_and_credit": "The normalized moment is a definition-based reduction of the paper’s integral. It does not add a quantifier over distributions or assert existence of an encoding.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The odd single-qudit branch gives the value for three. The even single-qudit branch gives the value for six, which is not a power of two.",
+      "clause": "compressed-trace-and-constants",
+      "conclusion": "The ambient complement score is equated to three fifths or eight twenty-firsts, the intrinsic complements at input dimensions three and six respectively.",
+      "definitions": "Compression is the adjoint of the embedding times the ambient word times the embedding. The fourth tensor alternates this matrix with its adjoint.",
+      "dependencies": "Equation Three dot Four gives the ambient operator normalization, which becomes one over the ambient dimension in Three dot Seven. Equation Three dot Eleven supplies the intrinsic score.",
+      "hypotheses": "Isometric encoding, the fixed ambient word system and the single-qudit input specify both scores. Scalars of modulus one cancel in the alternating tensor.",
+      "nonvacuity": "The normalized sums are defined at both positive input dimensions and all three positive ambient dimensions. They remain substantive conditions on the witness.",
+      "quantifiers": "For each fixed witness the outer sum ranges over all ambient displacement labels, with one exact score condition for its own input dimension.",
+      "scope_and_credit": "This rewrites the paper’s zero-gap condition without adding a new solution. The separate two-qubit example is credited to the authors and has a different ambient pair.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8d59e197789104733bb4e7273a5350eb3490fba13aeabecbbdb56fcf1107e491",
+  "repository": "lean4human/L4H-20261211-082403-CC03-ZeroMagicGapSubspacesInQubitAndQuquartSystems",
+  "reviewer_operation": "site-review-qgqu-IUHAYOJLxVELgnE6tuHlnPGz8cubnWsfNsAH5o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original paper’s Figure Three and discussion specify both input sizes in each of the three ambient systems. The immediately following discussion and the conclusion seek a theoretical account, yielding this exact finite existence subquestion. The frozen statement preserves the ambient tensor Weyl structure, the single-qudit input, the independent isometry in each case, and the exact Haar-averaged entropy equality. Sections Two and Three account for the phase convention, entropy normalization, fourth moment, compression and both intrinsic constants. The paper’s exact example for two qubits and the separately proved single cyclic qudit problem have different scopes.",
+  "source_digest": "954732471f65155aab3b42b8927a8a6a7f1d916d9b3498e7e72140f3d09db06f",
+  "target_id": "proposition"
+}

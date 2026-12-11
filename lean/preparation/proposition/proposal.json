@@ -1,0 +1,110 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each of the three pairs $(d,n)\\in\\{(2,3),(2,4),(4,2)\\}$ and for each $s\\in\\{3,6\\}$, does there exist a complex-linear isometry $V:\\mathbb C^{s}\\to(\\mathbb C^{d})^{\\otimes n}$ whose Haar-averaged linear stabilizer entropy gap is exactly zero?\n\nUse the single-qudit Weyl–Heisenberg system on the input and the tensor product of the local Weyl–Heisenberg systems on the output. Write $M_S$ and $M_B$ for the corresponding linear stabilizer entropies. The required equality is\n$$\n\\mathbb E_{\\psi}\\big[M_B(V\\psi)-M_S(\\psi)\\big]=0,\n$$\nwhere $\\psi$ is a Haar-distributed unit vector in $\\mathbb C^s$.\n\nThe six instances are the three- and six-dimensional subspaces reported numerically in the paper for three qubits, four qubits, and two ququarts. Each instance may use its own isometry. The paper computes a separate exact example in dimension three for two qubits, using their symmetric subspace.",
+      "id": "finite-cases",
+      "lean_fragment": "    ∀ d n : ℕ, (d = 2 ∧ (n = 3 ∨ n = 4)) ∨ (d = 4 ∧ n = 2) →\n      hasZeroGap d n 3 (3 / 5) ∧ hasZeroGap d n 6 (8 / 21)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each of the three pairs $(d,n)\\in\\{(2,3),(2,4),(4,2)\\}$ and for each $s\\in\\{3,6\\}$, does there exist a complex-linear isometry $V:\\mathbb C^{s}\\to(\\mathbb C^{d})^{\\otimes n}$ whose Haar-averaged linear stabilizer entropy gap is exactly zero?",
+      "id": "complex-isometry",
+      "lean_fragment": "      ∃ V : Matrix (Fin n → Fin d) (Fin s) ℂ,\n        Matrix.conjTranspose V * V = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a local dimension $r$, let $\\omega_r=\\exp(2\\pi i/r)$ and let $X_r|k\\rangle=|k+1\\bmod r\\rangle$ and $Z_r|k\\rangle=\\omega_r^k|k\\rangle$. The displacement with label $(a,b)\\in(\\mathbb Z/r\\mathbb Z)^2$ is $D^{(r)}_{a,b}=\\tau_r^{ab}X_r^a Z_r^b$, with $\\tau_r=-\\exp(\\pi i/r)$ and canonical integer representatives for the exponents. The input uses $D^{(s)}_{a,b}$ and the output uses $D_{\\mathbf a,\\mathbf b}=\\bigotimes_{j=1}^n D^{(d)}_{a_j,b_j}$, with $\\mathbf a,\\mathbf b\\in(\\mathbb Z/d\\mathbb Z)^n$. Scalar phases cancel in the fourth powers of the absolute values. For either operator system on a space of dimension $D$, the linear stabilizer entropy of a unit vector $\\phi$ is",
+      "id": "tensor-weyl-operators",
+      "lean_fragment": "      let root : ℂ := Complex.exp (2 * (Real.pi : ℂ) * Complex.I / (d : ℂ))\n      let weyl := fun (a b : Fin n → Fin d) =>\n        (fun x y =>\n          (Finset.univ : Finset (Fin n)).prod (fun j =>\n            if ((y j).val + (a j).val) % d = (x j).val then\n              root ^ ((b j).val * (y j).val)\n            else 0) : Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the single-qudit Weyl–Heisenberg system on the input and the tensor product of the local Weyl–Heisenberg systems on the output. Write $M_S$ and $M_B$ for the corresponding linear stabilizer entropies. The required equality is\n$$\n\\mathbb E_{\\psi}\\big[M_B(V\\psi)-M_S(\\psi)\\big]=0,\n$$\nwhere $\\psi$ is a Haar-distributed unit vector in $\\mathbb C^s$.",
+      "id": "linear-entropy-gap",
+      "lean_fragment": "          ((Finset.univ : Finset ((Fin n → Fin d) × (Fin n → Fin d))).sum\n            (fun ab => moment (Matrix.conjTranspose V * weyl ab.1 ab.2 * V))) /\n            (d : ℂ) ^ n = intrinsicScore\n    ∀ d n : ℕ, (d = 2 ∧ (n = 3 ∨ n = 4)) ∨ (d = 4 ∧ n = 2) →\n      hasZeroGap d n 3 (3 / 5) ∧ hasZeroGap d n 6 (8 / 21)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a closed form of the target, set\n$$\nA_s=\\frac{1}{24\\binom{s+3}{4}}\\sum_{\\sigma\\in S_4}T_{\\sigma},\n\\qquad C_{\\mathbf a,\\mathbf b}=V^\\dagger D_{\\mathbf a,\\mathbf b}V,\n$$\nwhere $T_{\\sigma}$ permutes the four tensor factors of $(\\mathbb C^s)^{\\otimes4}$. The zero gap equation is equivalently",
+      "id": "haar-fourth-moment",
+      "lean_fragment": "      let moment := fun (A : Matrix (Fin s) (Fin s) ℂ) =>\n        ((Finset.univ : Finset (Equiv.Perm (Fin 4))).sum (fun σ =>\n          (Finset.univ : Finset (Fin 4 → Fin s)).sum (fun x =>\n            (Finset.univ : Finset (Fin 4)).prod (fun j =>\n              if j.val % 2 = 0 then\n                A (x j) (x (σ j))\n              else\n                star (A (x (σ j)) (x j)))))) /\n          (24 * (Nat.choose (s + 3) 4 : ℂ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $T_{\\sigma}$ permutes the four tensor factors of $(\\mathbb C^s)^{\\otimes4}$. The zero gap equation is equivalently\n$$\n\\frac{1}{d^n}\\sum_{\\mathbf a,\\mathbf b}\n\\operatorname{tr}\\!\\left((C_{\\mathbf a,\\mathbf b}\\otimes\nC_{\\mathbf a,\\mathbf b}^\\dagger)^{\\otimes2} A_s\\right)\n=\n\\begin{cases}\n3/5 & s=3,\\\\\n8/21 & s=6.\n\\end{cases}\n$$\nThe right-hand side is one minus the average intrinsic linear stabilizer entropy for a single qudit.",
+      "id": "compressed-trace-and-constants",
+      "lean_fragment": "      ∃ V : Matrix (Fin n → Fin d) (Fin s) ℂ,\n        Matrix.conjTranspose V * V = 1 ∧\n          ((Finset.univ : Finset ((Fin n → Fin d) × (Fin n → Fin d))).sum\n            (fun ab => moment (Matrix.conjTranspose V * weyl ab.1 ab.2 * V))) /\n            (d : ℂ) ^ n = intrinsicScore\n    ∀ d n : ℕ, (d = 2 ∧ (n = 3 ∨ n = 4)) ∨ (d = 4 ∧ n = 2) →\n      hasZeroGap d n 3 (3 / 5) ∧ hasZeroGap d n 6 (8 / 21)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4d5d7829a215c67e5be105d34b72a48302aaeb22",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for an isometric encoding in each of the six reported cases. It expresses the comparison as a finite fourth-moment calculation using the specified tensor product of local Weyl–Heisenberg operators.",
+      "credit": "Simone Cepollaro, Gianluca Cuffaro, Matthew B. Weiss, Stefano Cusumano, Alioscia Hamma, and Seth Lloyd reported the numerical cases and called for a theoretical explanation. They also gave an exact calculation for the separate symmetric subspace of two qubits.",
+      "motivation": "The authors observed zero average magic gap numerically for three and six dimensional inputs in several qubit and ququart systems. An exact existence result would establish whether each reported system can match the input’s intrinsic average entropy.",
+      "statement": "For each of the three pairs $(d,n)\\in\\{(2,3),(2,4),(4,2)\\}$ and for each $s\\in\\{3,6\\}$, does there exist a complex-linear isometry $V:\\mathbb C^{s}\\to(\\mathbb C^{d})^{\\otimes n}$ whose Haar-averaged linear stabilizer entropy gap is exactly zero?\n\nUse the single-qudit Weyl–Heisenberg system on the input and the tensor product of the local Weyl–Heisenberg systems on the output. Write $M_S$ and $M_B$ for the corresponding linear stabilizer entropies. The required equality is\n$$\n\\mathbb E_{\\psi}\\big[M_B(V\\psi)-M_S(\\psi)\\big]=0,\n$$\nwhere $\\psi$ is a Haar-distributed unit vector in $\\mathbb C^s$.\n\nThe six instances are the three- and six-dimensional subspaces reported numerically in the paper for three qubits, four qubits, and two ququarts. Each instance may use its own isometry. The paper computes a separate exact example in dimension three for two qubits, using their symmetric subspace.",
+      "title": "Three- and six-dimensional zero-magic-gap subspaces of qubit and ququart systems"
+    },
+    "zh": {
+      "contribution": "形式化目标对原文列出的六个案例分别要求存在复线性等距嵌入，并使用局部 Weyl–Heisenberg 算子的张量积和有限四阶矩刻画平均熵相等的条件。",
+      "credit": "Simone Cepollaro、Gianluca Cuffaro、Matthew B. Weiss、Stefano Cusumano、Alioscia Hamma 与 Seth Lloyd 报告了这些数值现象并提出理论解释的需求。他们另对两量子比特的三维对称子空间给出精确计算。",
+      "motivation": "原作者在三量子比特、四量子比特和两个四能级系统中观察到，三维与六维输入的平均魔性差可以为零。逐例确定精确存在性，可以核实编码后的平均线性稳定子熵能否等于内在平均值。",
+      "statement": "对三个参数对 $(d,n)\\in\\{(2,3),(2,4),(4,2)\\}$ 中的每一对，以及 $s\\in\\{3,6\\}$ 中的每个维数，是否存在一个复线性等距嵌入 $V:\\mathbb C^{s}\\to(\\mathbb C^{d})^{\\otimes n}$，使其 Haar 平均线性稳定子熵差精确等于零？\n\n输入空间取单个量子系统的 Weyl–Heisenberg 算子，输出空间取各局部系统的 Weyl–Heisenberg 算子的张量积。分别以 $M_S$ 和 $M_B$ 表示相应的线性稳定子熵。所求等式为\n$$\n\\mathbb E_{\\psi}\\big[M_B(V\\psi)-M_S(\\psi)\\big]=0,\n$$\n其中 $\\psi$ 是 $\\mathbb C^s$ 中按 Haar 测度分布的单位向量。\n\n六个案例对应论文对三量子比特、四量子比特和两个四能级系统的数值观察。每个案例可以选取各自的等距嵌入。论文另以两量子比特的三维对称子空间给出一个精确实例。",
+      "title": "多量子比特与双四能级系统中的三维和六维零魔性差子空间"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-082403-CC03-ZeroMagicGapSubspacesInQubitAndQuquartSystems",
+  "review_scope": {
+    "boundary_cases": "The chosen ambient dimensions are eight, sixteen and sixteen. Neither one-dimensional degeneracy nor a zero local dimension can occur. Dimension three uses the odd branch and dimension six uses the even single-qudit branch.",
+    "correspondence": {
+      "conclusion": "Within each of the six combinations an isometry must achieve exactly zero Haar average gap from extrinsic minus intrinsic linear stabilizer entropy.",
+      "correspondence": "Expand the Haar fourth moment as the normalized permutation sum. Compress each output displacement and its adjoint by the embedding. Zero gap equates the normalized ambient sum to the known intrinsic complement.",
+      "definitions": "Sections Two and Three fix the local displacement convention, the intrinsic and extrinsic linear stabilizer entropies and the Haar fourth moment. A matrix gives the embedding in product coordinates.",
+      "hypotheses": "The input is a single qudit of dimension three or six, and each ambient space uses the prescribed tensor product of local systems. The witnesses are complex-linear isometries.",
+      "reviewer": "site-review-qgqu-IUHAYOJLxVELgnE6tuHlnPGz8cubnWsfNsAH5o",
+      "scope": "The six cases are a finite existence subquestion of the original paper’s request for theory. The separate two-qubit symmetric-space example and the single cyclic qudit setting have different ambient operator structures or parameters.",
+      "source_statement": "Section Five, subsection A singles out the numerical patterns for three qubits, four qubits and two ququarts. Section Nine requests a theory of these patterns. The frozen question asks for exact existence in the six listed cases."
+    },
+    "dependencies": "The mathematical definitions and intrinsic average are taken from the fixed paper. The frozen statement uses Mathlib for finite matrices, permutations and complex scalars. No prior solution is used for these six cases.",
+    "domains": "The natural-number antecedent selects precisely three ambient systems. Their basis tuples index complex matrix rows, and the columns are indexed by the input dimension.",
+    "nonvacuity": "Each pair satisfies the antecedent and each size admits isometries. The exact equality of the two normalized scores remains an additional requirement on each witness.",
+    "preparer": "site-publication-4d5d7829a215c67e5be105d34b72a48302aaeb22",
+    "reviewer": "site-review-qgqu-IUHAYOJLxVELgnE6tuHlnPGz8cubnWsfNsAH5o",
+    "source_sha256": "954732471f65155aab3b42b8927a8a6a7f1d916d9b3498e7e72140f3d09db06f",
+    "target_digest": "b9ab81f1586c4703b568947fa4bbe6fe9a6056ec9de5b4dec923b74d415547ef"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Simone Cepollaro",
+      "Gianluca Cuffaro",
+      "Matthew B. Weiss",
+      "Stefano Cusumano",
+      "Alioscia Hamma",
+      "Seth Lloyd"
+    ],
+    "locator": "Section Five, subsection A, Figure Three and the following discussion on pages fourteen and fifteen. Section Five, subsection B, closing paragraph on page sixteen. Section Nine, numerical patterns paragraph on page twenty-four.",
+    "path": "README.md",
+    "prior_credit": "The authors report the six numerical instances and call for a theoretical explanation. This question asks for exact existence in those six instances. The authors also compute the zero gap of the three-dimensional symmetric subspace of two qubits in Section Seven, subsection B.",
+    "revision": "4d5d7829a215c67e5be105d34b72a48302aaeb22",
+    "sha256": "954732471f65155aab3b42b8927a8a6a7f1d916d9b3498e7e72140f3d09db06f"
+  },
+  "source_digest": "954732471f65155aab3b42b8927a8a6a7f1d916d9b3498e7e72140f3d09db06f",
+  "sources": {
+    "README.md": {
+      "sha256": "954732471f65155aab3b42b8927a8a6a7f1d916d9b3498e7e72140f3d09db06f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    let hasZeroGap := fun (d n s : ℕ) (intrinsicScore : ℂ) =>\n      let root : ℂ := Complex.exp (2 * (Real.pi : ℂ) * Complex.I / (d : ℂ))\n      let weyl := fun (a b : Fin n → Fin d) =>\n        (fun x y =>\n          (Finset.univ : Finset (Fin n)).prod (fun j =>\n            if ((y j).val + (a j).val) % d = (x j).val then\n              root ^ ((b j).val * (y j).val)\n            else 0) : Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ)\n      let moment := fun (A : Matrix (Fin s) (Fin s) ℂ) =>\n        ((Finset.univ : Finset (Equiv.Perm (Fin 4))).sum (fun σ =>\n          (Finset.univ : Finset (Fin 4 → Fin s)).sum (fun x =>\n            (Finset.univ : Finset (Fin 4)).prod (fun j =>\n              if j.val % 2 = 0 then\n                A (x j) (x (σ j))\n              else\n                star (A (x (σ j)) (x j)))))) /\n          (24 * (Nat.choose (s + 3) 4 : ℂ))\n      ∃ V : Matrix (Fin n → Fin d) (Fin s) ℂ,\n        Matrix.conjTranspose V * V = 1 ∧\n          ((Finset.univ : Finset ((Fin n → Fin d) × (Fin n → Fin d))).sum\n            (fun ab => moment (Matrix.conjTranspose V * weyl ab.1 ab.2 * V))) /\n            (d : ℂ) ^ n = intrinsicScore\n    ∀ d n : ℕ, (d = 2 ∧ (n = 3 ∨ n = 4)) ∨ (d = 4 ∧ n = 2) →\n      hasZeroGap d n 3 (3 / 5) ∧ hasZeroGap d n 6 (8 / 21)\n",
+    "state": "preparing",
+    "target_digest": "b9ab81f1586c4703b568947fa4bbe6fe9a6056ec9de5b4dec923b74d415547ef"
+  },
+  "target_id": "proposition"
+}
