@@ -24,6 +24,30 @@
           "value": "证明这六个案例中的精确存在性，可以确认在指定的张量积 Weyl–Heisenberg 结构下，编码系统何时能达到与其内在平均线性稳定子熵相同的值。"
         }
       },
+      "review": {
+        "boundary_cases": "The chosen ambient dimensions are eight, sixteen and sixteen. Neither one-dimensional degeneracy nor a zero local dimension can occur. Dimension three uses the odd branch and dimension six uses the even single-qudit branch.",
+        "correspondence": {
+          "conclusion": "Within each of the six combinations an isometry must achieve exactly zero Haar average gap from extrinsic minus intrinsic linear stabilizer entropy.",
+          "correspondence": "Expand the Haar fourth moment as the normalized permutation sum. Compress each output displacement and its adjoint by the embedding. Zero gap equates the normalized ambient sum to the known intrinsic complement.",
+          "definitions": "Sections Two and Three fix the local displacement convention, the intrinsic and extrinsic linear stabilizer entropies and the Haar fourth moment. A matrix gives the embedding in product coordinates.",
+          "hypotheses": "The input is a single qudit of dimension three or six, and each ambient space uses the prescribed tensor product of local systems. The witnesses are complex-linear isometries.",
+          "reviewer": "site-review-qgqu-IUHAYOJLxVELgnE6tuHlnPGz8cubnWsfNsAH5o",
+          "scope": "The six cases are a finite existence subquestion of the original paper’s request for theory. The separate two-qubit symmetric-space example and the single cyclic qudit setting have different ambient operator structures or parameters.",
+          "source_statement": "Section Five, subsection A singles out the numerical patterns for three qubits, four qubits and two ququarts. Section Nine requests a theory of these patterns. The frozen question asks for exact existence in the six listed cases."
+        },
+        "dependencies": "The mathematical definitions and intrinsic average are taken from the fixed paper. The frozen statement uses Mathlib for finite matrices, permutations and complex scalars. No prior solution is used for these six cases.",
+        "domains": "The natural-number antecedent selects precisely three ambient systems. Their basis tuples index complex matrix rows, and the columns are indexed by the input dimension.",
+        "evidence": {
+          "audit_sha256": "2756fd26145ccba25c81ac0b19b6c3fc2539fafd4c346390a7ace9824d29960d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8d59e197789104733bb4e7273a5350eb3490fba13aeabecbbdb56fcf1107e491"
+        },
+        "nonvacuity": "Each pair satisfies the antecedent and each size admits isometries. The exact equality of the two normalized scores remains an additional requirement on each witness.",
+        "preparer": "site-publication-4d5d7829a215c67e5be105d34b72a48302aaeb22",
+        "reviewer": "site-review-qgqu-IUHAYOJLxVELgnE6tuHlnPGz8cubnWsfNsAH5o",
+        "source_sha256": "954732471f65155aab3b42b8927a8a6a7f1d916d9b3498e7e72140f3d09db06f",
+        "target_digest": "b9ab81f1586c4703b568947fa4bbe6fe9a6056ec9de5b4dec923b74d415547ef"
+      },
       "source": {
         "authors": [
           "Simone Cepollaro",
@@ -39,7 +63,7 @@
         "revision": "4d5d7829a215c67e5be105d34b72a48302aaeb22",
         "sha256": "954732471f65155aab3b42b8927a8a6a7f1d916d9b3498e7e72140f3d09db06f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b9ab81f1586c4703b568947fa4bbe6fe9a6056ec9de5b4dec923b74d415547ef"
     }
   }
