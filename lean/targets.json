@@ -9,5 +9,38 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-082403-CC03-ZeroMagicGapSubspacesInQubitAndQuquartSystems",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each of the three pairs $(d,n)\\in\\{(2,3),(2,4),(4,2)\\}$ and for each $s\\in\\{3,6\\}$, does there exist a complex-linear isometry $V:\\mathbb C^{s}\\to(\\mathbb C^{d})^{\\otimes n}$ whose Haar-averaged linear stabilizer entropy gap is exactly zero?\n\nUse the single-qudit Weyl–Heisenberg system on the input and the tensor product of the local Weyl–Heisenberg systems on the output. Write $M_S$ and $M_B$ for the corresponding linear stabilizer entropies. The required equality is\n$$\n\\mathbb E_{\\psi}\\big[M_B(V\\psi)-M_S(\\psi)\\big]=0,\n$$\nwhere $\\psi$ is a Haar-distributed unit vector in $\\mathbb C^s$.\n\nThe six instances are the three- and six-dimensional subspaces reported numerically in the paper for three qubits, four qubits, and two ququarts. Each instance may use its own isometry. The paper computes a separate exact example in dimension three for two qubits, using their symmetric subspace.",
+          "title": "Three- and six-dimensional zero-magic-gap subspaces of qubit and ququart systems",
+          "value": "Establishing exact existence in the reported cases would verify where an encoded system can match its intrinsic average linear stabilizer entropy under the specified tensor-product Weyl–Heisenberg structure."
+        },
+        "zh": {
+          "statement": "对三个参数对 $(d,n)\\in\\{(2,3),(2,4),(4,2)\\}$ 中的每一对，以及 $s\\in\\{3,6\\}$ 中的每个维数，是否存在一个复线性等距嵌入 $V:\\mathbb C^{s}\\to(\\mathbb C^{d})^{\\otimes n}$，使其 Haar 平均线性稳定子熵差精确等于零？\n\n输入空间取单个量子系统的 Weyl–Heisenberg 算子，输出空间取各局部系统的 Weyl–Heisenberg 算子的张量积。分别以 $M_S$ 和 $M_B$ 表示相应的线性稳定子熵。所求等式为\n$$\n\\mathbb E_{\\psi}\\big[M_B(V\\psi)-M_S(\\psi)\\big]=0,\n$$\n其中 $\\psi$ 是 $\\mathbb C^s$ 中按 Haar 测度分布的单位向量。\n\n六个案例对应论文对三量子比特、四量子比特和两个四能级系统的数值观察。每个案例可以选取各自的等距嵌入。论文另以两量子比特的三维对称子空间给出一个精确实例。",
+          "title": "多量子比特与双四能级系统中的三维和六维零魔性差子空间",
+          "value": "证明这六个案例中的精确存在性，可以确认在指定的张量积 Weyl–Heisenberg 结构下，编码系统何时能达到与其内在平均线性稳定子熵相同的值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Simone Cepollaro",
+          "Gianluca Cuffaro",
+          "Matthew B. Weiss",
+          "Stefano Cusumano",
+          "Alioscia Hamma",
+          "Seth Lloyd"
+        ],
+        "locator": "Section Five, subsection A, Figure Three and the following discussion on pages fourteen and fifteen. Section Five, subsection B, closing paragraph on page sixteen. Section Nine, numerical patterns paragraph on page twenty-four.",
+        "path": "README.md",
+        "prior_credit": "The authors report the six numerical instances and call for a theoretical explanation. This question asks for exact existence in those six instances. The authors also compute the zero gap of the three-dimensional symmetric subspace of two qubits in Section Seven, subsection B.",
+        "revision": "4d5d7829a215c67e5be105d34b72a48302aaeb22",
+        "sha256": "954732471f65155aab3b42b8927a8a6a7f1d916d9b3498e7e72140f3d09db06f"
+      },
+      "state": "preparing",
+      "target_digest": "b9ab81f1586c4703b568947fa4bbe6fe9a6056ec9de5b4dec923b74d415547ef"
+    }
+  }
 }
