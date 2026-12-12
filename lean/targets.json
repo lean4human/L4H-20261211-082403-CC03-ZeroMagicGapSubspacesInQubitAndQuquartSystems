@@ -36,11 +36,11 @@
         "locator": "Section Five, subsection A, Figure Three and the following discussion on pages fourteen and fifteen. Section Five, subsection B, closing paragraph on page sixteen. Section Nine, numerical patterns paragraph on page twenty-four.",
         "path": "README.md",
         "prior_credit": "The authors report the six numerical instances and call for a theoretical explanation. This question asks for exact existence in those six instances. The authors also compute the zero gap of the three-dimensional symmetric subspace of two qubits in Section Seven, subsection B.",
-        "revision": "4d5d7829a215c67e5be105d34b72a48302aaeb22",
-        "sha256": "954732471f65155aab3b42b8927a8a6a7f1d916d9b3498e7e72140f3d09db06f"
+        "revision": "e89041f54877385a8ee5db6e6c0f89dabc034f24",
+        "sha256": "6619665cc43fb4944f3645f40441cf4cbe9166798e0e4c9562190e8d68f7e1fc"
       },
       "state": "preparing",
-      "target_digest": "b9ab81f1586c4703b568947fa4bbe6fe9a6056ec9de5b4dec923b74d415547ef"
+      "target_digest": "cd60d2e7ff8424ccb1b49cfb045b0cb01dcef76aae91e98ceb5dc755fd5c8f2d"
     }
   }
 }
