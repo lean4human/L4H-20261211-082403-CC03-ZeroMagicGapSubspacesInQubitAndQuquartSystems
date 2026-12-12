@@ -5,12 +5,12 @@ def wishpool_target_prop : Prop := by
   exact
     let hasZeroGap := fun (d n s : ℕ) (intrinsicScore : ℂ) =>
       let root : ℂ := Complex.exp (2 * (Real.pi : ℂ) * Complex.I / (d : ℂ))
-      let weyl := fun (a b : Fin n → Fin d) =>
-        (fun x y =>
+      let weyl (a b : Fin n → Fin d) : Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ :=
+        Matrix.of (fun x y =>
           (Finset.univ : Finset (Fin n)).prod (fun j =>
             if ((y j).val + (a j).val) % d = (x j).val then
               root ^ ((b j).val * (y j).val)
-            else 0) : Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ)
+            else 0))
       let moment := fun (A : Matrix (Fin s) (Fin s) ℂ) =>
         ((Finset.univ : Finset (Equiv.Perm (Fin 4))).sum (fun σ =>
           (Finset.univ : Finset (Fin 4 → Fin s)).sum (fun x =>

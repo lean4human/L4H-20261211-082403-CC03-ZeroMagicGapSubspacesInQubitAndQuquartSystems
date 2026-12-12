@@ -42,6 +42,28 @@ C_{\mathbf a,\mathbf b}^\dagger)^{\otimes2} A_s\right)
 $$
 The right-hand side is one minus the average intrinsic linear stabilizer entropy for a single qudit.
 
+## Source attribution
+
+Authors: Simone Cepollaro, Gianluca Cuffaro, Matthew B. Weiss, Stefano Cusumano, Alioscia Hamma, Seth Lloyd
+
+Location: Section Five, subsection A, Figure Three and the following discussion on pages fourteen and fifteen. Section Five, subsection B, closing paragraph on page sixteen. Section Nine, numerical patterns paragraph on page twenty-four.
+
+The authors report the six numerical instances and call for a theoretical explanation. This question asks for exact existence in those six instances. The authors also compute the zero gap of the three-dimensional symmetric subspace of two qubits in Section Seven, subsection B.
+
+Previous manuscript commit: `4d5d7829a215c67e5be105d34b72a48302aaeb22`
+
+## 中文题面
+
+对三个参数对 $(d,n)\in\{(2,3),(2,4),(4,2)\}$ 中的每一对，以及 $s\in\{3,6\}$ 中的每个维数，是否存在一个复线性等距嵌入 $V:\mathbb C^{s}\to(\mathbb C^{d})^{\otimes n}$，使其 Haar 平均线性稳定子熵差精确等于零？
+
+输入空间取单个量子系统的 Weyl–Heisenberg 算子，输出空间取各局部系统的 Weyl–Heisenberg 算子的张量积。分别以 $M_S$ 和 $M_B$ 表示相应的线性稳定子熵。所求等式为
+$$
+\mathbb E_{\psi}\big[M_B(V\psi)-M_S(\psi)\big]=0,
+$$
+其中 $\psi$ 是 $\mathbb C^s$ 中按 Haar 测度分布的单位向量。
+
+六个案例对应论文对三量子比特、四量子比特和两个四能级系统的数值观察。每个案例可以选取各自的等距嵌入。论文另以两量子比特的三维对称子空间给出一个精确实例。
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
