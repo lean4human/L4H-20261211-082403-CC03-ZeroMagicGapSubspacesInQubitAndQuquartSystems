@@ -24,6 +24,30 @@
           "value": "证明这六个案例中的精确存在性，可以确认在指定的张量积 Weyl–Heisenberg 结构下，编码系统何时能达到与其内在平均线性稳定子熵相同的值。"
         }
       },
+      "review": {
+        "boundary_cases": "The output total dimensions are eight and sixteen, which accommodate both input dimensions. Local dimension zero and empty tensor products are excluded by the three enumerated pairs. The finite fourth moment denominators are positive in both input dimensions.",
+        "correspondence": {
+          "conclusion": "Each allowed dimension combination admits an isometry for which the extrinsic and intrinsic linear stabilizer entropy Haar averages are equal.",
+          "correspondence": "The basis matrix has orthonormal columns. The output score sums the fourth moment of each compressed Weyl operator and divides by the total dimension. Equating that score to the intrinsic single qudit score gives the required entropy equality.",
+          "definitions": "The local clock and shift determine the displacement system. On the output they act on separate tensor factors. The entropy is one minus the normalized fourth power sum. On the input the single qudit entropy average is evaluated by the applicable formula from Section Three.",
+          "hypotheses": "The input is one complex qudit of dimension three or six. The output is three qubits, four qubits, or two ququarts. Each proposed encoding is an isometry and the input unit state has normalized Haar distribution.",
+          "reviewer": "site-review-dNrl-wTa8hJ_JvrICH-RtTClME7mGfsyDxxL-n2LD0E",
+          "scope": "The proposition formalizes six reported exact existence cases of the broader numerical question. The two qubit symmetric example, the cyclic single qudit family, and other dimensions retain their separate scopes.",
+          "source_statement": "Page fifteen names the three tensor product environments and both input dimensions. The closing discussion on page sixteen and the conclusion on page twenty-four ask for an explanation of the observed pattern. This target fixes the exact existence part for all six instances."
+        },
+        "dependencies": "The mathematical correspondence uses the displacement definitions of Section Two, the entropy normalization there, and the Haar moment and intrinsic average identities of Section Three. The frozen Lean file imports Mathlib and uses its finite sets, matrices, adjoints, permutations, and complex exponential.",
+        "domains": "The input matrix column indices are the standard complex coordinates for the single qudit. The output row indices are tuples of local basis coordinates. The fourth moment sums over four input coordinates and the permutations of four positions.",
+        "evidence": {
+          "audit_sha256": "f21b91eeb755951f1a3cda8964f67a3e1b41ff436136e4c594e2aff57eddfd12",
+          "owner_pull_request": 2,
+          "proposal_sha256": "4a780272022d387aa504add6e597be5fbaa3335d6e3bd0e7be21ba5c052d9c4d"
+        },
+        "nonvacuity": "All three parameter pairs satisfy the finite guard, and each admits basic coordinate isometries before imposing the entropy comparison. Exact equality of the average scores remains a condition on the chosen embedding.",
+        "preparer": "site-publication-e89041f54877385a8ee5db6e6c0f89dabc034f24",
+        "reviewer": "site-review-dNrl-wTa8hJ_JvrICH-RtTClME7mGfsyDxxL-n2LD0E",
+        "source_sha256": "6619665cc43fb4944f3645f40441cf4cbe9166798e0e4c9562190e8d68f7e1fc",
+        "target_digest": "cd60d2e7ff8424ccb1b49cfb045b0cb01dcef76aae91e98ceb5dc755fd5c8f2d"
+      },
       "source": {
         "authors": [
           "Simone Cepollaro",
@@ -39,7 +63,7 @@
         "revision": "e89041f54877385a8ee5db6e6c0f89dabc034f24",
         "sha256": "6619665cc43fb4944f3645f40441cf4cbe9166798e0e4c9562190e8d68f7e1fc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cd60d2e7ff8424ccb1b49cfb045b0cb01dcef76aae91e98ceb5dc755fd5c8f2d"
     }
   }

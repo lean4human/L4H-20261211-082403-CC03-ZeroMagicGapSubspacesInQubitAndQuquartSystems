@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The two qubit ambient space for the symmetric example corresponds to two local factors of dimension two and lies outside this guard.",
+      "clause": "finite-cases",
+      "conclusion": "There are six exact existence assertions, with an independently chosen encoding witness for each applicable pair and input dimension.",
+      "definitions": "The local dimension and the number of local factors distinguish three qubits, four qubits, and two ququarts. The last argument of each existence claim is its intrinsic score.",
+      "dependencies": "Page fifteen gives the three rows of numerical observations needed to instantiate the scope, and the conclusion identifies three and six as the dimensions of interest.",
+      "hypotheses": "The guard requires local dimension two with three or four factors, or local dimension four with two factors. The two conjunction operands fix the input dimensions three and six.",
+      "nonvacuity": "Each listed pair makes the premise true, and both input dimensions are smaller than every ambient dimension in the list.",
+      "quantifiers": "The outer quantifier ranges over natural local dimensions and factor counts, with a guard for exactly the three printed pairs. The conjunction separately requires a witness in each of the two input dimensions.",
+      "scope_and_credit": "The six cases are the fixed finite existence part of the external authors’ request for explanation. The formalization chooses the exact dimension combinations stated in their numerical discussion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The dimensions from the guard allow enough rows for either column count and make the identity matrix on columns meaningful.",
+      "clause": "complex-isometry",
+      "conclusion": "An existing witness gives a norm preserving embedding, and its image is a subspace of the required input dimension.",
+      "definitions": "Rows are indexed by ambient product basis vectors and columns by input basis vectors. A complex matrix acts by a complex linear map.",
+      "dependencies": "Section Three defines the gap for an embedding between the small and big complex Hilbert spaces. The matrix constraint presents the usual pure state embedding in orthonormal coordinates.",
+      "hypotheses": "The product of the conjugate transpose and the matrix is the identity of the input dimension, so its columns have unit Gram matrix.",
+      "nonvacuity": "A coordinate inclusion satisfies the isometry requirement for each allowed dimension combination. The same witness must separately satisfy the score equality to solve the case.",
+      "quantifiers": "The existential matrix is bound inside the claim for one local dimension, factor count, and input dimension. Each invocation can supply its own matrix.",
+      "scope_and_credit": "The target places no additional restriction on the choice of basis for the embedded subspace beyond the required isometric encoding and entropy equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The even dimensional displacement convention can vary by a sign upon changing representatives. Its scalar phase disappears from the absolute fourth power and the balanced trace.",
+      "clause": "tensor-weyl-operators",
+      "conclusion": "The revised explicit matrix constructor supplies the same product basis entries for the displacement up to a scalar phase of modulus one, which cancels in the fourth moment.",
+      "definitions": "A local matrix entry has the clock phase at its column index when the row index is the shifted column modulo the local dimension. A product of these entries defines the tensor operator.",
+      "dependencies": "Equations Two dot One, Two dot Two, Two dot Four, and Two dot Ten give the root, local operators, displacement and tensor product system. The score is invariant under the discarded phases.",
+      "hypotheses": "The finite indices use canonical representatives of integers modulo the local dimension. For the allowed environments the complex root of unity has that positive dimension as its order.",
+      "nonvacuity": "Each label gives a matrix with one nonzero entry in each row and each column, and the label with all coordinates zero gives the identity.",
+      "quantifiers": "Every ambient Weyl label consists of two tuples with one coordinate for each local tensor factor. The matrix is defined on every pair of product basis indices.",
+      "scope_and_credit": "The ambient operators are local tensor products as specified by the original authors. The replaced matrix expression preserves the same clock, shift, tensor factors, and phase convention of the original target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The normalizing ambient dimension is eight or sixteen. The condition concerns an average of the gap with no statewise equality assumption.",
+      "clause": "linear-entropy-gap",
+      "conclusion": "The requested zero average means the average scores are equal because both entropy constants cancel. The Lean terminal equality expresses exactly this condition.",
+      "definitions": "Each entropy is one minus the dimension normalized sum of absolute fourth powers. The paper takes the outer entropy minus the inner entropy.",
+      "dependencies": "The paper’s linear entropy definition supplies the fourth power and dimensional factor. Its gap and Haar average identities specify the direction and averaging.",
+      "hypotheses": "The same pure input and its image are used in the two systems, with the single qudit operators on the input and the local tensor operators on the output.",
+      "nonvacuity": "The isometric witness gives actual unit states on both spaces. The finite score contains the identity displacement and sums over the full label space.",
+      "quantifiers": "The average is over a Haar distributed unit input vector, evaluated both intrinsically and through its associated encoded vector. The ambient score sums all ambient displacement labels.",
+      "scope_and_credit": "The proposition formalizes exact zero gap in each finite case rather than a numerical tolerance or a condition about negative gap.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Permutation conventions may replace each permutation by its inverse. The complete sum is invariant under this reindexing, and the binomial denominator is positive.",
+      "clause": "haar-fourth-moment",
+      "conclusion": "The product of matrix entries is the trace summand of the alternating tensor of the compressed operator and its adjoint composed with the permutation sum.",
+      "definitions": "The normalized Haar tensor is the orthogonal symmetric projector divided by its rank. The symmetric projector is the uniform sum of the twenty-four factor permutations.",
+      "dependencies": "Section Three derives the Haar moment via the symmetric fourth tensor projector, with the binomial rank and factorial average given in the displayed equations.",
+      "hypotheses": "The input spaces are complex and have positive dimension three or six, so their symmetric fourth tensor powers have positive integer rank.",
+      "nonvacuity": "For the identity compressed operator the normalized Haar moment equals one, as each input vector has unit norm and the Haar tensor has trace one.",
+      "quantifiers": "The finite moment ranges over all permutations of four positions and over all ordered four tuples of input basis indices.",
+      "scope_and_credit": "The finite formula is a presentation of the paper’s Haar expectation and introduces no extra randomness or sampling condition on a witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension three the score is three divided by the sum of the input dimension and two. In dimension six the numerator is three times the sum of the dimension and two, and the denominator is the product of the dimension plus one and the dimension plus three.",
+      "clause": "compressed-trace-and-constants",
+      "conclusion": "The ambient sum divided by total dimension equals the proper intrinsic constant exactly. It is an equality of complex numbers whose score values are real by correspondence to absolute fourth powers.",
+      "definitions": "Compression applies the isometry, the ambient displacement, and the conjugate transpose of the isometry in that order. The alternating tensor pairs an operator with its adjoint twice.",
+      "dependencies": "Cyclicity of trace moves the isometry factors onto the displacement, and the Haar tensor averages its fourth absolute powers. The intrinsic values follow directly from the average entropy formula in Section Three.",
+      "hypotheses": "The two inputs use the single qudit formulas for odd dimension three and even dimension six. Their normalized mean scores are respectively three fifths and eight twenty-firsts.",
+      "nonvacuity": "The divisions use nonzero positive denominators for all admissible dimensions. The comparisons impose actual constraints on the isometry, with the right hand values strictly between zero and one.",
+      "quantifiers": "For each witness the moment evaluates every label on the output, then the total score is compared with the intrinsic value selected by its input dimension.",
+      "scope_and_credit": "The formula relies on the definitions for the external source question and uses neither the constructive cyclic single qudit theorem nor any exact claim for the six tensor product cases.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4a780272022d387aa504add6e597be5fbaa3335d6e3bd0e7be21ba5c052d9c4d",
+  "repository": "lean4human/L4H-20261211-082403-CC03-ZeroMagicGapSubspacesInQubitAndQuquartSystems",
+  "reviewer_operation": "site-review-dNrl-wTa8hJ_JvrICH-RtTClME7mGfsyDxxL-n2LD0E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The numerical discussion on page fifteen supplies exactly three ambient systems with the reported input dimensions three and six. The closing discussion and conclusion ask for a theoretical explanation of the pattern, and the reviewed manuscript asks the finite exact existence part of that request. Its isometry, tensor Weyl label system, and Haar average comparison all occur in the Lean proposition through the finite fourth moment and the two single qudit intrinsic values. The paper’s separate two qubit symmetric example has ambient dimension four. The cyclic single qudit problem uses a different ambient Weyl system and covers a different scope.",
+  "source_digest": "6619665cc43fb4944f3645f40441cf4cbe9166798e0e4c9562190e8d68f7e1fc",
+  "target_id": "proposition"
+}
